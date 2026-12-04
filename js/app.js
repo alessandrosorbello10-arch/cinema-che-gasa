@@ -295,3 +295,87 @@ if (requestForm) {
 		}
 	);
 }
+
+
+// Conta i film di ogni genere e scrive il numero sotto ogni ciak.
+;(async function () {
+	const contatori = document.querySelectorAll("[data-count]");
+
+	// nelle pagine senza ciak non fa nulla
+	if (!contatori.length) {
+		return;
+	}
+
+	// Legge i generi da "generi" o, se vuoto, da "genre".
+	// Se il sito ha gia' getGeneriFilm, usa quella.
+	function generiDi(film) {
+		if (typeof getGeneriFilm === "function") {
+			return getGeneriFilm(film);
+		}
+
+		let valore = film.generi?.length ? film.generi : film.genre;
+
+		if (typeof valore === "string" && valore.trim().startsWith("[")) {
+			try {
+				valore = JSON.parse(valore);
+			} catch (error) {
+				// testo normale: si divide qui sotto
+			}
+		}
+
+		const lista = Array.isArray(valore)
+			? valore
+			: String(valore || "").split(/[,;|\/]/);
+
+		return lista.map(g => String(g).trim()).filter(Boolean);
+	}
+
+	try {
+		const totali = {};
+		const BLOCCO = 500;
+
+		for (let inizio = 0; ; inizio += BLOCCO) {
+			const { data, error } = await supabaseClient
+				.from("films")
+				.select("id,genre,generi")
+				.order("id", { ascending: true })
+				.range(inizio, inizio + BLOCCO - 1);
+
+			if (error) {
+				throw error;
+			}
+
+			data.forEach(film => {
+				// il Set evita di contare due volte lo stesso film
+				new Set(generiDi(film).map(g => g.toLowerCase())).forEach(g => {
+					totali[g] = (totali[g] || 0) + 1;
+				});
+			});
+
+			if (data.length < BLOCCO) {
+				break;
+			}
+		}
+
+		contatori.forEach(el => {
+			el.textContent = totali[el.dataset.count.toLowerCase()] || 0;
+		});
+	} catch (error) {
+		// in caso di errore restano i trattini
+		console.error("Errore conteggio generi:", error);
+	}
+})();
+
+
+// "Torna ai film" riporta al catalogo con gli stessi filtri.
+const backToCatalog =
+	document.querySelector('.back-button[href="film.html"]');
+
+if (backToCatalog) {
+	try {
+		backToCatalog.href =
+			"film.html" + (sessionStorage.getItem("filtriFilm") || "");
+	} catch (error) {
+		// memoria del browser non disponibile: resta il link normale
+	}
+}

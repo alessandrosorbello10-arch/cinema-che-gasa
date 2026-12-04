@@ -192,37 +192,68 @@ body {
 	letter-spacing: 2px;
 }
 
-/* STATISTICHE */
-
+/* STATISTICHE: tabellone */
 .stats-section {
 	padding: 70px 0;
 	background: #111;
 }
 
-.stat-card {
-	padding: 25px 15px;
-	transition: transform 0.3s ease;
+.stats-board {
+	position: relative;
+	padding: 28px 12px;
+	background: #181818;
+	border: 2px solid #e50914;
+	border-radius: 18px;
+	box-shadow: 0 0 40px rgba(229, 9, 20, 0.18);
 }
 
-.stat-card:hover {
-	transform: translateY(-6px);
+/* file di lampadine sopra e sotto */
+.stats-board::before,
+.stats-board::after {
+	content: "";
+	position: absolute;
+	right: 18px;
+	left: 18px;
+	height: 8px;
+	background: radial-gradient(circle, #ffd977 3px, transparent 4px) 0 0 / 24px 8px repeat-x;
+}
+
+.stats-board::before {
+	top: 10px;
+}
+
+.stats-board::after {
+	bottom: 10px;
+}
+
+.stat-card {
+	height: 100%;
+	padding: 28px 10px;
 }
 
 .stat-card i {
-	margin-bottom: 12px;
 	color: #e50914;
-	font-size: 1.6rem;
+	font-size: 1.5rem;
 }
 
 .stat-number {
-	margin: 0;
-	font-size: clamp(2rem, 4vw, 3rem);
+	margin: 10px 0 4px;
+	font-size: clamp(1.8rem, 4vw, 3rem);
 	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.stat-text {
+	font-size: clamp(1.2rem, 3vw, 2.2rem);
+	overflow-wrap: anywhere;
 }
 
 .stat-card p {
-	margin: 5px 0 0;
-	color: rgba(255, 255, 255, 0.55);
+	margin: 0;
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 0.8rem;
+	letter-spacing: 1px;
+	text-transform: uppercase;
 }
 
 /* I PIÙ CONSIGLIATI */
@@ -3145,4 +3176,375 @@ body.cookie-open > *:not(#cookieBanner):not(#cookieSettings) {
 		margin-top: 8px;
 		transform: none !important;
 	}
+}
+
+/* PAGINA GENERI: schede a ciak */
+.ciak {
+	display: block;
+	height: 100%;
+	padding-top: 14px;
+	color: #fff;
+	text-decoration: none;
+}
+
+.ciak:hover {
+	color: #fff;
+}
+
+.ciak-top,
+.ciak-body::before {
+	display: block;
+	height: 28px;
+	background: repeating-linear-gradient(120deg, #f2f2f2 0 22px, #111 22px 44px);
+}
+
+/* asta mobile */
+.ciak-top {
+	border-radius: 6px;
+	transform-origin: left bottom;
+	transition: transform 0.25s ease;
+}
+
+.ciak:hover .ciak-top,
+.ciak:focus-visible .ciak-top {
+	transform: rotate(-7deg);
+}
+
+.ciak-body {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: #1d1d1d;
+	border: 1px solid #333;
+	border-radius: 6px 6px 14px 14px;
+	transition: border-color 0.25s ease;
+}
+
+.ciak-body::before {
+	content: "";
+}
+
+.ciak:hover .ciak-body {
+	border-color: #e50914;
+}
+
+.ciak-body i {
+	margin: 22px 20px 12px;
+	color: #e50914;
+	font-size: 2rem;
+}
+
+.ciak-name {
+	margin: 0 20px;
+	font-size: 1.5rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	overflow-wrap: anywhere;
+}
+
+.ciak-count {
+	margin: 14px 20px 0;
+	padding: 12px 0 16px;
+	border-top: 1px solid rgba(255, 255, 255, 0.25);
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.ciak-count strong {
+	margin-right: 4px;
+	color: #fff;
+	font-size: 1.5rem;
+}
+
+@media (max-width: 576px) {
+	.ciak-body i {
+		margin: 14px 12px 8px;
+		font-size: 1.5rem;
+	}
+
+	.ciak-name {
+		margin: 0 12px;
+		font-size: 1rem;
+	}
+
+	.ciak-count {
+		margin: 10px 12px 0;
+		padding: 8px 0 10px;
+	}
+}
+
+/* PAGINA FILM */
+.film-day-button {
+	padding: 10px 22px;
+	border-radius: 50px;
+	font-weight: 600;
+}
+
+.films-toolbar {
+	margin-bottom: 36px;
+	padding: 18px;
+	background: #1a1a1a;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+}
+
+.films-toolbar .search-box {
+	max-width: none;
+	margin-bottom: 12px;
+}
+
+.films-toolbar .search-box input,
+.films-toolbar select {
+	background-color: #111;
+}
+
+.films-toolbar .film-filters {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	margin-bottom: 0;
+}
+
+.films-page .film-card {
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 12px;
+}
+
+.films-page .film-card:hover {
+	border-color: rgba(229, 9, 20, 0.6);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 576px) {
+	.films-toolbar {
+		padding: 12px;
+	}
+
+	.films-toolbar .film-filters {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* PAGINAZIONE */
+/* Area della paginazione */
+
+.films-pagination {
+    margin: 45px 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.pagination-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8b8b8;
+    font-size: 0.92rem;
+}
+
+.pagination-info strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+.pagination-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: rgba(220, 0, 0, 0.12);
+    color: #ff3030;
+}
+
+/* Controlli di navigazione */
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 100%;
+}
+
+.pagination-numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pagination-number,
+.pagination-arrow {
+    min-width: 42px;
+    height: 42px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    background: #151515;
+    color: #eee;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.pagination-number:hover:not(.active),
+.pagination-arrow:hover:not(:disabled) {
+    background: #252525;
+    border-color: #e50914;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.pagination-number.active {
+    background: #e50914;
+    border-color: #e50914;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(229, 9, 20, 0.25);
+}
+
+.pagination-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pagination-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    color: #888;
+}
+
+.pagination-number:focus-visible,
+.pagination-arrow:focus-visible {
+    outline: 2px solid #ff3030;
+    outline-offset: 3px;
+}
+
+.films-pagination:empty {
+    display: none;
+}
+
+/* Adattamento agli smartphone */
+
+@media (max-width: 575.98px) {
+    .films-pagination {
+        margin-top: 32px;
+        gap: 18px;
+    }
+
+    .pagination-controls {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .pagination-numbers {
+        gap: 4px;
+    }
+
+    .pagination-number {
+        min-width: 34px;
+        height: 38px;
+        padding: 0 7px;
+        border-radius: 9px;
+        font-size: 0.82rem;
+    }
+
+    .pagination-arrow {
+        min-width: 38px;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 9px;
+    }
+
+    .pagination-arrow span {
+        display: none;
+    }
+
+    .pagination-info {
+        font-size: 0.84rem;
+    }
+}
+
+/* Rispetta le preferenze di accessibilità */
+
+@media (prefers-reduced-motion: reduce) {
+    .pagination-number,
+    .pagination-arrow {
+        transition: none;
+    }
+}
+
+/* DETTAGLIO FILM: azioni */
+.film-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 28px;
+	margin-top: 22px;
+}
+
+.film-detail-actions .film-rating {
+	margin-top: 0;
+}
+
+.film-detail-actions .btn {
+	padding: 10px 22px;
+	border-radius: 50px;
+	font-weight: 600;
+}
+
+.film-detail-poster {
+	aspect-ratio: 2 / 3;
+	object-fit: cover;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+}
+
+@media (max-width: 767.98px) {
+	.film-detail-poster {
+		max-width: 220px;
+		margin: 0 auto;
+	}
+}
+
+/* PAGINA SALVATI: rifiniture */
+.saved-films-page .saved-film-card {
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 12px;
+}
+
+.saved-films-page .saved-film-card:hover {
+	border-color: rgba(229, 9, 20, 0.6);
+}
+
+/* locandine intere, senza altezza fissa */
+.saved-films-page .saved-film-card img {
+	height: auto;
+	aspect-ratio: 2 / 3;
+}
+
+.saved-films-page .recommended-carousel {
+	scrollbar-color: #e50914 #222;
+}
+
+.saved-films-page .recommended-arrow {
+	background: #e50914;
+}
+
+.saved-films-page .recommended-arrow:hover {
+	background: #b20710;
 }

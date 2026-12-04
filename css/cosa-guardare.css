@@ -451,3 +451,214 @@
 		width: 100%;
 	}
 }
+
+
+/* =========================
+   ANIMAZIONI E RIFINITURE
+========================= */
+.movie-picker-page {
+	position: relative;
+	overflow: hidden;
+}
+
+/* luce rossa che si muove sullo sfondo */
+.movie-picker-page::before {
+	content: "";
+	position: absolute;
+	top: -20%;
+	left: 50%;
+	width: 700px;
+	height: 700px;
+	margin-left: -350px;
+	background: radial-gradient(circle, rgba(229, 9, 20, 0.22), transparent 65%);
+	pointer-events: none;
+	animation: pickerGlow 9s ease-in-out infinite alternate;
+}
+
+/* pellicola che scorre in basso */
+.movie-picker-page::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 12px;
+	left: 0;
+	height: 18px;
+	background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 16px, transparent 16px 32px);
+	pointer-events: none;
+	animation: pickerFilm 1.6s linear infinite;
+}
+
+.movie-picker-container {
+	position: relative;
+	z-index: 1;
+}
+
+/* schermata iniziale: gli elementi entrano uno dopo l'altro */
+#pickerStart.active > * {
+	animation: pickerRise 0.6s ease backwards;
+}
+
+#pickerStart.active > h1 {
+	animation-delay: 0.1s;
+}
+
+#pickerStart.active > p {
+	animation-delay: 0.22s;
+}
+
+#pickerStart.active > button {
+	animation-delay: 0.34s;
+}
+
+.picker-screen h1 strong {
+	text-shadow: 0 0 35px rgba(229, 9, 20, 0.55);
+}
+
+.picker-main-button {
+	padding: 15px 38px;
+	border-radius: 50px;
+	box-shadow: 0 8px 28px rgba(229, 9, 20, 0.4);
+}
+
+.picker-main-button:hover i {
+	display: inline-block;
+	animation: pickerRoll 0.6s ease;
+}
+
+/* barra di avanzamento */
+.picker-progress::after {
+	content: "";
+	display: block;
+	width: 220px;
+	height: 5px;
+	margin: 12px auto 0;
+	border-radius: 5px;
+	background: linear-gradient(#e50914, #e50914) 0 0 / 25% 100% no-repeat rgba(255, 255, 255, 0.12);
+	transition: background-size 0.4s ease;
+}
+
+#pickerQuestions:has([data-question="2"].active) .picker-progress::after {
+	background-size: 50% 100%;
+}
+
+#pickerQuestions:has([data-question="3"].active) .picker-progress::after {
+	background-size: 75% 100%;
+}
+
+#pickerQuestions:has([data-question="4"].active) .picker-progress::after {
+	background-size: 100% 100%;
+}
+
+/* risposte a cascata */
+.picker-question.active .picker-options button {
+	animation: pickerRise 0.4s ease backwards;
+}
+
+.picker-question.active .picker-options button:nth-child(2) { animation-delay: 0.05s; }
+.picker-question.active .picker-options button:nth-child(3) { animation-delay: 0.1s; }
+.picker-question.active .picker-options button:nth-child(4) { animation-delay: 0.15s; }
+.picker-question.active .picker-options button:nth-child(5) { animation-delay: 0.2s; }
+.picker-question.active .picker-options button:nth-child(6) { animation-delay: 0.25s; }
+.picker-question.active .picker-options button:nth-child(7) { animation-delay: 0.3s; }
+.picker-question.active .picker-options button:nth-child(8) { animation-delay: 0.35s; }
+
+.picker-options button {
+	min-height: 90px;
+	border-radius: 14px;
+}
+
+.picker-options button i {
+	font-size: 1.6rem;
+	color: #e50914;
+	transition: transform 0.25s ease;
+}
+
+.picker-options button:hover i {
+	transform: scale(1.25) rotate(-8deg);
+}
+
+.picker-options button.selected {
+	box-shadow: 0 8px 25px rgba(229, 9, 20, 0.45);
+	transform: scale(1.04);
+}
+
+.picker-options button.selected i {
+	color: #fff;
+}
+
+/* caricamento: la pellicola gira */
+.loading-icon {
+	animation: pickerSpin 1.6s linear infinite;
+	width: fit-content;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+/* risultato: la scheda si "gira" e il testo compare */
+#pickerResult.active .result-card {
+	animation: pickerReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 45px rgba(229, 9, 20, 0.22);
+}
+
+#pickerResult.active .result-content > * {
+	animation: pickerRise 0.5s ease 0.45s backwards;
+}
+
+#pickerResult.active .result-content > h2 { animation-delay: 0.55s; }
+#pickerResult.active .result-content > .result-meta { animation-delay: 0.65s; }
+#pickerResult.active .result-content > p { animation-delay: 0.75s; }
+#pickerResult.active .result-content > .result-actions { animation-delay: 0.85s; }
+
+@keyframes pickerRise {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+
+@keyframes pickerGlow {
+	to {
+		transform: translate(120px, 80px) scale(1.2);
+	}
+}
+
+@keyframes pickerFilm {
+	to {
+		background-position: 32px 0;
+	}
+}
+
+@keyframes pickerRoll {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pickerReveal {
+	from {
+		opacity: 0;
+		transform: perspective(1000px) rotateY(-70deg) scale(0.85);
+	}
+}
+
+@media (max-width: 480px) {
+	.picker-options {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.picker-options button {
+		min-height: 80px;
+	}
+}
+
+/* per chi ha chiesto di ridurre le animazioni */
+@media (prefers-reduced-motion: reduce) {
+	.movie-picker-page *,
+	.movie-picker-page::before,
+	.movie-picker-page::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

@@ -237,9 +237,10 @@
 
 /* VOTO PERSONALE DEL FILM */
 .personal-film-rating {
+    max-width: 520px;
     padding: 20px;
     border: 1px solid #333;
-    border-radius: 10px;
+    border-radius: 12px;
     background: rgba(0, 0, 0, 0.65);
 }
 
@@ -254,33 +255,38 @@
 }
 
 .personal-rating-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.personal-rating-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
 }
 
 .personal-rating-buttons button {
-    width: 40px;
-    height: 40px;
-    border: 1px solid #555;
-    border-radius: 6px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid #444;
+    border-radius: 8px;
     background: #222;
     color: #fff;
+    font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.personal-rating-buttons button:hover,
-.personal-rating-buttons button.selected {
-    border-color: #dc3545;
-    background: #b00020;
-    color: #fff;
+.personal-rating-buttons button:hover:not(:disabled) {
+    border-color: #e50914;
+    background: #3a171b;
+    transform: translateY(-2px);
+}
+
+.personal-rating-buttons button.selected,
+.personal-rating-buttons button.selected:hover {
+    border-color: #e50914;
+    background: #e50914;
+}
+
+.personal-rating-buttons button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }
 
 .personal-rating-buttons button:disabled {
@@ -288,29 +294,19 @@
     opacity: 0.6;
 }
 
-@media (max-width: 576px) {
-    .personal-rating-buttons {
-        gap: 6px;
-    }
-
-    .personal-rating-buttons button {
-        width: 35px;
-        height: 35px;
-    }
-}
-
 #personalRatingStatus {
     margin-bottom: 0;
     font-size: 0.9rem;
 }
 
+/* su telefono: due file da cinque, piu' facili da toccare */
 @media (max-width: 576px) {
     .personal-rating-buttons {
-        gap: 6px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
     }
 
     .personal-rating-buttons button {
-        width: 35px;
-        height: 35px;
+        height: 44px;
     }
 }

@@ -73,6 +73,63 @@ function escapeHTML(value) {
     );
 }
 
+// Salva filtri e pagina nell'indirizzo, senza aggiungere voci alla cronologia.
+function saveFilterState() {
+    const params = new URLSearchParams();
+
+    if (filmSearch.value.trim()) params.set("q", filmSearch.value.trim());
+    if (genreFilter.value) params.set("genre", genreFilter.value);
+    if (yearFilter.value) params.set("year", yearFilter.value);
+    if (ratingFilter.value) params.set("rating", ratingFilter.value);
+    if (currentPage > 1) params.set("page", currentPage);
+
+    const query = params.toString() ? "?" + params.toString() : "";
+
+    window.history.replaceState(window.history.state, "", window.location.pathname + query);
+
+    // Serve al link "Torna ai film" della pagina di dettaglio.
+    try {
+        sessionStorage.setItem("filtriFilm", query);
+    } catch (error) {
+        // memoria del browser non disponibile
+    }
+}
+
+// Torna al punto della pagina in cui eri, solo se arrivi "da indietro".
+let restoreScrollPending = true;
+
+function restoreScroll() {
+    if (!restoreScrollPending) return;
+    restoreScrollPending = false;
+
+    const isBack =
+        performance.getEntriesByType("navigation")[0]?.type === "back_forward" ||
+        document.referrer.includes("film-dettaglio");
+
+    try {
+        const saved = JSON.parse(sessionStorage.getItem("posizioneFilm"));
+
+        if (isBack && saved && saved.query === window.location.search) {
+            window.scrollTo({ top: saved.y, behavior: "instant" });
+        }
+    } catch (error) {
+        // nessuna posizione salvata
+    }
+}
+
+filmsContainer.addEventListener("click", event => {
+    if (!event.target.closest(".film-card-link")) return;
+
+    try {
+        sessionStorage.setItem(
+            "posizioneFilm",
+            JSON.stringify({ query: window.location.search, y: window.scrollY })
+        );
+    } catch (error) {
+        // memoria del browser non disponibile
+    }
+});
+
 // Mostra un indicatore di caricamento.
 function showLoading(message = "Stiamo preparando il catalogo...") {
 filmsContainer.innerHTML = `         <div class="col-12 text-center py-5">             <div class="spinner-border text-danger" role="status">                 <span class="visually-hidden">
@@ -169,7 +226,16 @@ try {
         }
     }
 
-    applyFilters();
+    // Ripristina ricerca, anno, voto e pagina.
+    filmSearch.value = params.get("q") || "";
+    yearFilter.value = params.get("year") || "";
+    ratingFilter.value = params.get("rating") || "";
+
+    // Un valore non presente nell'elenco torna su "tutti".
+    if (yearFilter.selectedIndex < 0) yearFilter.value = "";
+    if (ratingFilter.selectedIndex < 0) ratingFilter.value = "";
+
+    applyFilters(Number(params.get("page")));
 
 } catch (error) {
     console.error(
@@ -293,7 +359,7 @@ yearFilter.innerHTML = `
 }
 
 // Applica ricerca e filtri a tutto il catalogo.
-function applyFilters() {
+function applyFilters(startPage) {
 const search = filmSearch.value.trim().toLowerCase();
 const selectedGenre = genreFilter.value;
 const selectedYear = yearFilter.value;
@@ -330,7 +396,8 @@ filteredFilms = films.filter(film => {
     );
 });
 
-currentPage = 1;
+currentPage =
+    Number.isInteger(startPage) && startPage > 0 ? startPage : 1;
 
 displayFilms();
 
@@ -444,6 +511,8 @@ const totalFilms = filteredFilms.length;
 
 
 if (!totalFilms) {
+    currentPage = 1;
+    saveFilterState();
     showFilmNotFound();
     return;
 }
@@ -456,6 +525,8 @@ currentPage = Math.min(
     Math.max(currentPage, 1),
     totalPages
 );
+
+saveFilterState();
 
 const startIndex =
     (currentPage - 1) * FILMS_PER_PAGE;
@@ -499,6 +570,8 @@ try {
         startIndex,
         endIndex
     );
+
+    restoreScroll();
 
 } catch (error) {
     if (requestId !== renderRequestId) {
