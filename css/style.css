@@ -3548,3 +3548,294 @@ body.cookie-open > *:not(#cookieBanner):not(#cookieSettings) {
 .saved-films-page .recommended-arrow:hover {
 	background: #b20710;
 }
+
+/* HERO: rifiniture */
+.carousel-item {
+	overflow: hidden;
+	background: #111;
+}
+
+/* dissolvenza piu' lenta tra un film e l'altro */
+.carousel-fade .carousel-item {
+	transition: opacity 0.5s ease;
+}
+
+.hero-loading {
+	background: #161616;
+}
+
+/* sfumatura in basso verso la sezione successiva */
+.hero-overlay::after {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	height: 30%;
+	background: linear-gradient(to top, #111, transparent);
+}
+
+.hero-content h1 {
+	text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hero-description {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.hero-content .btn {
+	border-radius: 50px;
+	padding: 12px 28px;
+	box-shadow: 0 8px 26px rgba(229, 9, 20, 0.4);
+}
+
+.hero-content .btn:hover {
+	transform: translateY(-2px);
+}
+
+/* frecce rotonde, visibili solo quando servono */
+.carousel-control-prev,
+.carousel-control-next {
+	top: 50%;
+	bottom: auto;
+	width: 52px;
+	height: 52px;
+	margin: 0 20px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.45);
+	opacity: 0;
+	transform: translateY(-50%);
+	transition: opacity 0.25s ease, background 0.25s ease;
+}
+
+#heroCarousel:hover .carousel-control-prev,
+#heroCarousel:hover .carousel-control-next,
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible {
+	opacity: 1;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+	background: #e50914;
+}
+
+@media (hover: none) {
+	.carousel-control-prev,
+	.carousel-control-next {
+		display: none;
+	}
+}
+
+/* =====================================================
+   NATALE
+   Per toglierlo dopo le feste: cancella da qui in fondo
+===================================================== */
+
+:root {
+	--natale-rosso: #e50914;
+	--natale-verde: #1f8a4c;
+	--natale-oro: #ffd977;
+}
+
+::selection {
+	background: var(--natale-verde);
+	color: #fff;
+}
+
+/* NEVE (due strati, non blocca i click) */
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	top: -400px;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 9000;
+	pointer-events: none;
+	background-size: 400px 400px;
+	will-change: transform;
+}
+
+body::before {
+	background-image:
+		radial-gradient(circle at 30px 40px, rgba(255, 255, 255, 0.75) 2px, transparent 3px),
+		radial-gradient(circle at 170px 120px, rgba(255, 255, 255, 0.55) 3px, transparent 4px),
+		radial-gradient(circle at 310px 70px, rgba(255, 255, 255, 0.7) 2px, transparent 3px),
+		radial-gradient(circle at 90px 260px, rgba(255, 255, 255, 0.5) 2.5px, transparent 3.5px),
+		radial-gradient(circle at 250px 330px, rgba(255, 255, 255, 0.65) 2px, transparent 3px);
+	animation: nataleNeve 14s linear infinite;
+}
+
+body::after {
+	background-image:
+		radial-gradient(circle at 70px 150px, rgba(255, 255, 255, 0.4) 1.5px, transparent 2.5px),
+		radial-gradient(circle at 210px 30px, rgba(255, 255, 255, 0.35) 1px, transparent 2px),
+		radial-gradient(circle at 350px 210px, rgba(255, 255, 255, 0.4) 1.5px, transparent 2.5px),
+		radial-gradient(circle at 140px 370px, rgba(255, 255, 255, 0.3) 1px, transparent 2px);
+	animation: nataleNeve 24s linear infinite;
+}
+
+/* LUCINE SOTTO LA NAVBAR */
+.navbar::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	height: 24px;
+	pointer-events: none;
+	background:
+		linear-gradient(#2f5d3a, #2f5d3a) 0 2px / 100% 2px no-repeat,
+		radial-gradient(ellipse 5px 8px at 15px 12px, #ff3b3b 90%, transparent) 0 0 / 120px 24px repeat-x,
+		radial-gradient(ellipse 5px 8px at 45px 12px, #ffd977 90%, transparent) 0 0 / 120px 24px repeat-x,
+		radial-gradient(ellipse 5px 8px at 75px 12px, #34c26b 90%, transparent) 0 0 / 120px 24px repeat-x,
+		radial-gradient(ellipse 5px 8px at 105px 12px, #4aa8ff 90%, transparent) 0 0 / 120px 24px repeat-x;
+	animation: nataleLucine 1.4s ease-in-out infinite alternate;
+}
+
+/* ALBERO ACCANTO AL NOME DEL SITO */
+.navbar-brand::after {
+	content: "🎄";
+	display: inline-block;
+	margin-left: 6px;
+	transform-origin: bottom center;
+	animation: nataleDondola 2.4s ease-in-out infinite;
+}
+
+/* FIOCCHI DI NEVE SULLE ETICHETTE */
+.section-label::before,
+.section-label::after,
+.hero-label::before,
+.hero-label::after {
+	content: "❄";
+	margin: 0 6px;
+	color: #fff;
+}
+
+/* TABELLONE STATISTICHE: lampadine colorate */
+.stats-board {
+	box-shadow:
+		0 0 40px rgba(229, 9, 20, 0.22),
+		0 0 70px rgba(31, 138, 76, 0.2);
+}
+
+.stats-board::before,
+.stats-board::after {
+	background:
+		radial-gradient(circle at 12px 4px, #ff4b4b 3px, transparent 4px) 0 0 / 72px 8px repeat-x,
+		radial-gradient(circle at 36px 4px, #ffd977 3px, transparent 4px) 0 0 / 72px 8px repeat-x,
+		radial-gradient(circle at 60px 4px, #34c26b 3px, transparent 4px) 0 0 / 72px 8px repeat-x;
+	animation: nataleLucine 1s ease-in-out infinite alternate;
+}
+
+/* BIGLIETTI: il secondo diventa verde */
+.row > *:nth-child(2) .ticket-stub {
+	background: linear-gradient(135deg, #1f8a4c, #0c4a28);
+}
+
+/* CIAK DEI GENERI: bastoncino di zucchero */
+.ciak-top,
+.ciak-body::before {
+	background: repeating-linear-gradient(120deg, #f2f2f2 0 22px, #c40710 22px 44px);
+}
+
+/* BAGLIORE DORATO SULLE SCHEDE */
+.films-page .film-card:hover,
+.saved-films-page .saved-film-card:hover {
+	border-color: var(--natale-oro);
+	box-shadow: 0 0 24px rgba(255, 217, 119, 0.35);
+}
+
+.genre-card:hover {
+	border-color: var(--natale-oro);
+}
+
+.recommendation-poster::after {
+	content: "🎁";
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	font-size: 1.4rem;
+	opacity: 0;
+	transform: scale(0.4);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.recommendation-card:hover .recommendation-poster::after {
+	opacity: 1;
+	transform: scale(1);
+}
+
+/* PRIMO IN CLASSIFICA: stella */
+.ranking-first .ranking-position::before {
+	content: "🌟";
+	display: block;
+	font-size: 1rem;
+}
+
+/* RICHIESTA FILM: alone verde */
+.request-card::after {
+	background: rgba(31, 138, 76, 0.22);
+}
+
+.request-card {
+	border-color: rgba(255, 217, 119, 0.3);
+}
+
+/* FOOTER: nastro e auguri */
+.site-footer {
+	border-top: 6px solid transparent;
+	border-image: repeating-linear-gradient(90deg, #c40710 0 24px, #1f8a4c 24px 48px) 6 0 0 0;
+}
+
+.site-footer .footer-bottom::after {
+	content: "🎅 Buone feste da Cinema che gasa! 🎄";
+	display: block;
+	margin-top: 10px;
+	color: var(--natale-oro);
+	font-weight: 700;
+}
+
+@keyframes nataleNeve {
+	to {
+		transform: translate3d(0, 400px, 0);
+	}
+}
+
+@keyframes nataleLucine {
+	from {
+		opacity: 0.55;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes nataleDondola {
+	0%, 100% {
+		transform: rotate(-8deg);
+	}
+	50% {
+		transform: rotate(8deg);
+	}
+}
+
+/* per chi ha chiesto di ridurre le animazioni */
+@media (prefers-reduced-motion: reduce) {
+	body::before,
+	body::after {
+		display: none;
+	}
+
+	.navbar::after,
+	.navbar-brand::after,
+	.stats-board::before,
+	.stats-board::after {
+		animation: none;
+	}
+}

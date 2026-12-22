@@ -68,32 +68,28 @@
 
 		<section
 			id="heroCarousel"
-			class="carousel slide"
+			class="carousel slide carousel-fade"
 			data-bs-ride="carousel"
-			data-bs-interval="3000"
+			data-bs-interval="6000"
+			data-bs-pause="hover"
+			data-bs-touch="true"
+			aria-label="Film in evidenza"
+			aria-roledescription="carosello"
 		>
-			<div
-				class="carousel-indicators"
-				id="heroIndicators"
-			></div>
+			<div class="carousel-indicators" id="heroIndicators"></div>
 
-			<div
-				class="carousel-inner"
-				id="heroSlides"
-			>
-				<div class="carousel-item active">
+			<div class="carousel-inner" id="heroSlides">
+				<div class="carousel-item active hero-loading">
 					<img
-						src="https://placehold.co/1920x1080/111111/ffffff?text=CARICAMENTO"
+						src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
 						class="hero-image"
-						alt="Caricamento film"
+						alt=""
 					>
 
 					<div class="hero-overlay"></div>
 
 					<div class="hero-content">
-						<span class="hero-label">
-							FILM IN EVIDENZA
-						</span>
+						<span class="hero-label">FILM IN EVIDENZA</span>
 
 						<h1>Caricamento...</h1>
 
@@ -108,33 +104,22 @@
 							Stiamo caricando i film più recenti...
 						</p>
 
-						<a
-							href="#"
-							class="btn btn-light btn-lg"
-						>
-							<i class="bi bi-play-fill"></i>
+						<a href="film.html" class="btn btn-danger btn-lg hero-button">
+							<i class="bi bi-play-fill" aria-hidden="true"></i>
 							Scopri il film
 						</a>
 					</div>
 				</div>
 			</div>
 
-			<button
-				class="carousel-control-prev"
-				type="button"
-				data-bs-target="#heroCarousel"
-				data-bs-slide="prev"
-			>
-				<span class="carousel-control-prev-icon"></span>
+			<button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Film precedente</span>
 			</button>
 
-			<button
-				class="carousel-control-next"
-				type="button"
-				data-bs-target="#heroCarousel"
-				data-bs-slide="next"
-			>
-				<span class="carousel-control-next-icon"></span>
+			<button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Film successivo</span>
 			</button>
 		</section>
 
